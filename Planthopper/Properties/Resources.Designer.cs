@@ -93,6 +93,16 @@ namespace Planthopper.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap cycloidalDrive {
+            get {
+                object obj = ResourceManager.GetObject("cycloidalDrive", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap deconstructGear {
             get {
                 object obj = ResourceManager.GetObject("deconstructGear", resourceCulture);
