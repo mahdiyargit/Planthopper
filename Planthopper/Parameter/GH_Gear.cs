@@ -83,7 +83,7 @@ namespace Planthopper.Parameter
                     return false;
             }
         }
-        public override bool CastTo<T>(ref T target)
+        public override bool CastTo<T>(out T target)
         {
             if (typeof(T).IsAssignableFrom(typeof(GH_Point)))
             {
@@ -122,6 +122,7 @@ namespace Planthopper.Parameter
                 target = (T)(object)new GH_Surface(m_value.ToBrep());
                 return true;
             }
+            target = default;
             return false;
         }
 

@@ -31,6 +31,15 @@
     </EmbeddedResource>
   </ItemGroup>
   
+  <!-- Needed to embed image resources when building with the dotnet CLI on macOS/Linux -->
+  <PropertyGroup Condition="!$([MSBuild]::IsOSPlatform(Windows))">
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+
+  <ItemGroup Condition="!$([MSBuild]::IsOSPlatform(Windows))">
+    <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
+  </ItemGroup>
+
   <PropertyGroup Condition="$(Configuration) == 'Debug' AND $([MSBuild]::IsOSPlatform(Windows))">
     <StartProgram>C:\Program Files\Rhino 7\System\Rhino.exe</StartProgram>
     <StartArguments></StartArguments>
